@@ -4,6 +4,7 @@
  */
 
 const NFT = require('../models/NFT');
+const { ethers } = require('ethers');
 
 // ERC721 minimal ABI - only the function we need
 const ERC721_ABI = [
@@ -118,6 +119,7 @@ exports.verifyOwnership = async (req, res) => {
     });
   }
 };
+
 /**
  * Get all NFTs with pagination
  */
@@ -246,3 +248,10 @@ exports.searchNFTs = async (req, res) => {
 };
 
 
+module.exports = {
+  getAllNFTs,
+  getNFTById,
+  createNFT,
+  searchNFTs,
+  verifyOwnership 
+};
